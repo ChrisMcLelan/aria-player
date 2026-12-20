@@ -1,21 +1,33 @@
 # Aria Player
 
-Reproductor multimedia nativo para Linux escrito en **C/C++**, **GTK3** y **GStreamer**, con soporte para skins `.wsz` (incluye la skin **Bento** por defecto), visualizador **MilkDrop / projectM** en OpenGL, Media Library, emisión **SHOUTcast / Icecast** y **Karaoke IA**.
+![License: MIT](https://img.shields.io/badge/license-MIT-4fd1a5.svg)
+![Platform: Linux](https://img.shields.io/badge/platform-Linux-222831.svg)
+![Built with: C11 · GTK3 · GStreamer](https://img.shields.io/badge/built%20with-C11%20%C2%B7%20GTK3%20%C2%B7%20GStreamer-38bdf8.svg)
 
-> Proyecto independiente de código abierto (licencia MIT), pensado para Linux y fácil de empaquetar en cualquier distribución o personalizar con nuevas skins `.wsz`. No está afiliado ni respaldado por terceros.
+<p align="center">
+  <img src="docs/screenshot.png" alt="Aria Player Bento Skin" width="420">
+</p>
 
-## Características
+**English** · [Español](#español)
 
-- **Audio y vídeo nativo (GStreamer):** `mp3`, `flac`, `wav`, `ogg`, `opus`, `m4a`, `aac`, `wma`, `aiff`, `ape`, `mpc`, `wv`, `mid`, `mod`, `s3m`, `xm` y reproducción de vídeo (`mp4`, `mkv`, `avi`, `webm`, `mov`, etc.).
-- **Skin Bento incluida (`bento.wsz`)** y soporte para **cargar skins `.wsz` personalizadas**.
-- **Ecualizador de 10 bandas**, preajustes, preamplificador, balance y normalización **ReplayGain**.
-- **Visualizador MilkDrop / projectM** en OpenGL (`visualizador_milkdrop`) + visualizaciones nativas (barras, anillo radial y onda).
-- **Media Library de 6 secciones:** biblioteca local, historial, marcadores, listas `.m3u`, radio online y dispositivos extraíbles.
-- **Karaoke sincronizado `.lrc`** y **Karaoke IA desde YouTube** (separación vocal con `UVR-MDX-NET-Inst_HQ_3.onnx` / Demucs, acelerable en GPU con `onnxruntime-gpu`).
-- **Emisión online (SHOUTcast / Icecast 2)** con control de micrófono en vivo y stream TCP local (puerto `8090`).
-- **Atajos globales** (`Ctrl+Alt+P/N/B/M/L/K/V`) y **conversor de formatos** (WAV, FLAC, OGG, MP3).
+---
 
-## Dependencias (Ubuntu / Debian)
+**Aria Player** is a lightweight, native Linux media player written in **C/C++**, **GTK3**, and **GStreamer**. It ships with a custom **Bento** skin (`bento.wsz`), supports user-made `.wsz` skins, includes a **MilkDrop / projectM** OpenGL visualizer, a 6-section Media Library, **SHOUTcast / Icecast** broadcasting, and **GPU-accelerated AI Karaoke**.
+
+> Independent open-source project under the MIT License — designed to be easy to theme with custom `.wsz` skins and easy for Linux distributions to package. Not affiliated with or endorsed by third parties.
+
+## Features
+
+- **Native audio & video (GStreamer):** `mp3`, `flac`, `wav`, `ogg`, `opus`, `m4a`, `aac`, `wma`, `aiff`, `ape`, `mpc`, `wv`, `mid`, `mod`, `s3m`, `xm`, plus video playback (`mp4`, `mkv`, `avi`, `webm`, `mov`, etc.).
+- **Skin support:** ships with `bento.wsz` as the default skin and lets anyone create or load custom `.wsz` skins.
+- **10-band Equalizer**, presets, preamp, balance, and **ReplayGain** normalization.
+- **MilkDrop / projectM OpenGL visualizer** (`visualizador_milkdrop`) plus built-in native visualizations (bars, radial ring, waveform).
+- **6-section Media Library:** local library, history, bookmarks, `.m3u` playlists, online radio, and removable devices.
+- **Karaoke (`.lrc` & YouTube AI):** synchronized `.lrc` lyrics and YouTube vocal removal powered by `UVR-MDX-NET-Inst_HQ_3.onnx` (GPU via `onnxruntime-gpu`, Demucs fallback) with phrase grouping and auto-cleanup.
+- **Online streaming (SHOUTcast / Icecast 2):** live microphone mixing, `0600` config protection, and local TCP stream server (port `8090`).
+- **Global hotkeys** (`Ctrl+Alt+P/N/B/M/L/K/V`) and **format converter** (WAV, FLAC, OGG, MP3).
+
+## Build Dependencies (Ubuntu / Debian)
 
 ```bash
 sudo apt install build-essential pkg-config libgtk-3-dev libx11-dev \
@@ -24,20 +36,43 @@ sudo apt install build-essential pkg-config libgtk-3-dev libx11-dev \
   gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
 ```
 
-## Compilar y ejecutar
+## Build & Run
 
 ```bash
 make
 ./aria-player
-./aria-player cancion1.mp3 cancion2.flac
+./aria-player track1.mp3 track2.flac
 ```
 
-Compila con flags de endurecimiento (`-fstack-protector-strong`, `-D_FORTIFY_SOURCE=2`, `-fPIE`, `-Wl,-z,relro,-z,now`).
+Compiled with hardening flags (`-fstack-protector-strong`, `-D_FORTIFY_SOURCE=2`, `-fPIE`, `-Wl,-z,relro,-z,now`).
 
-## Skins personalizadas
+## Custom Skins
 
-Aria Player incluye `bento.wsz` como skin por defecto. Cualquier usuario puede crear o cargar sus propias skins en formato `.wsz` desde el menú **Cargar skin (.wsz)...**
+Anyone can design and load custom `.wsz` skins from the player menu (**Cargar skin (.wsz)...**).
 
-## Licencia
+## License
 
-Distribuido bajo licencia **MIT**. Consulta el archivo [LICENSE](LICENSE) — cualquiera puede usarlo, crear skins o incluirlo en una distribución Linux conservando el aviso de copyright.
+Released under the **MIT License** — see [LICENSE](LICENSE).
+
+---
+
+## Español
+
+**Aria Player** es un reproductor multimedia nativo para Linux escrito en **C/C++**, **GTK3** y **GStreamer**, con la skin **Bento** (`bento.wsz`) por defecto, soporte para crear y cargar skins `.wsz` personalizadas, visualizador **MilkDrop / projectM** en OpenGL, Media Library de 6 secciones, emisión **SHOUTcast / Icecast** y **Karaoke IA** acelerable en GPU (`UVR-MDX-NET-Inst_HQ_3.onnx` / Demucs).
+
+> Proyecto independiente de código abierto (licencia **MIT**), fácil de personalizar con skins propias y de empaquetar en cualquier distribución Linux. No está afiliado ni respaldado por terceros.
+
+### Compilar y ejecutar
+
+```bash
+sudo apt install build-essential pkg-config libgtk-3-dev libx11-dev \
+  libsdl2-dev libprojectm-dev libpulse-dev libgl-dev \
+  gstreamer1.0-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
+  gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
+make
+./aria-player
+```
+
+### Licencia
+
+Distribuido bajo licencia **MIT** — consulta [LICENSE](LICENSE).
