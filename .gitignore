@@ -1,0 +1,22 @@
+# Compiled binaries
+/aria-player
+/visualizador_milkdrop
+*.o
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# External tools / local runtime data
+/yt-dlp
+stream.txt
+icecast.xml
+biblioteca.txt
+historial.txt
+radio.txt
+karaoke/
+icecast_logs/
+modelos/
+venv/
+.DS_Store
